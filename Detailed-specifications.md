@@ -1,5 +1,6 @@
 # Minimal
 ## User
+- JWT
 - Account creation
 - Connection
 
