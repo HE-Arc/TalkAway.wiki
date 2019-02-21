@@ -2,5 +2,5 @@ Welcome to the TalkAway wiki!
 
 ## Documentation
 
-* [Detailed specifications](Detailed_specifications)
+* [Detailed specifications](Detailed&#32specifications)
 * [Mockups](Mockups)
