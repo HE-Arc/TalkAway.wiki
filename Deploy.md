@@ -1,0 +1,82 @@
+# Global
+This webapp consist of a frontend developped using react and a backend made with django. Those two apps are completely separated from each other.
+
+Has only one port was open on our server, we set the following config:
+- / -> Front-end react
+- /graphql -> Redirect on our graphql api based on django
+- /ws -> Websockets redirect to a daphne server
+
+# NGINX
+Here the nginx config we use:
+
+```
+# Nginx configuration
+# -------------------
+# vim: set ft=nginx:
+#
+
+map $http_upgrade $connection_upgrade {
+    default Upgrade;
+    ''      close;
+}
+
+upstream uwsgi {
+    server unix:/tmp/uwsgi.sock fail_timeout=0;
+}
+
+upstream daphne {
+    server 127.0.0.1:8001 fail_timeout=0;
+}
+
+server {
+    listen 80;
+    server_name _;
+
+    client_max_body_size 4G;
+
+    root /var/www/TalkAway/current/app/djangochat/build;
+
+    access_log /var/www/logs/access.log;
+    error_log /var/www/logs/error.log;
+
+    index index.html index.htm;
+
+    # WebSocket
+    location ~ ^/ws {
+	proxy_buffers 8 32k;
+	proxy_buffer_size 64k;
+
+        proxy_pass http://daphne
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header Host $http_host;
+	proxy_set_header X-Real-IP $remote_addr;
+	proxy_redirect off;
+
+        #WebSocket proxy
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+    }
+
+    location ~ ^/graphql {
+        try_files $uri @wsgi;
+    }
+
+    location @wsgi {
+        uwsgi_pass uwsgi;
+        include uwsgi_params;
+    }
+}
+```
+
+# Django channels - WebSockets
+TODO
+
+The server daphne is running inside a service. The code of this service is the following (file : /etc/service/daphne/run)
+```sh
+#!/bin/sh
+set -xe
+cd /home/poweruser/www/TalkAway/current/api/djangochat
+exec 2>&1
+exec chpst -uwww-data /home/poweruser/www/TalkAway/shared/env/bin/daphne -p 8001 djangochat.asgi:application
+```
