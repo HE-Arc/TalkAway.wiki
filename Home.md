@@ -6,3 +6,4 @@ Welcome to the TalkAway wiki!
 * [Detailed specifications](Detailed&#32;specifications)
 * [Mockups](Mockups)
 * [API](API)
+* [Deploy](Deploy)
