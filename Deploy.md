@@ -7,7 +7,7 @@ Has only one port was open on our server, we set the following config:
 - /ws -> Websockets redirect to a daphne server
 
 # NGINX
-Here the nginx config we use:
+Here is the nginx config we have used:
 
 ```
 # Nginx configuration
@@ -68,6 +68,11 @@ server {
     }
 }
 ```
+
+# React
+To deploy our react app, we have juste clone the repository and compile our react project with `npm run build`. This command generate a `build` folder which contains the root of your compiled react app.
+
+There is nothing more to do.
 
 # Django channels - WebSockets
 TODO
