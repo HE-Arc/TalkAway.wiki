@@ -75,7 +75,7 @@ To deploy our react app, we have juste clone the repository and compile our reac
 There is nothing more to do.
 
 # Django channels - WebSockets
-TODO
+To be able set up websockets for django, we used daphne as the front door for connection et redi-server for managing the web-sockets.
 
 The server daphne is running inside a service. The code of this service is the following (file : /etc/service/daphne/run)
 ```sh
@@ -84,4 +84,12 @@ set -xe
 cd /home/poweruser/www/TalkAway/current/api/djangochat
 exec 2>&1
 exec chpst -uwww-data /home/poweruser/www/TalkAway/shared/env/bin/daphne -p 8001 djangochat.asgi:application
+```
+
+Redi-server is also running inside a service ( file: /etc/service/redis/run)
+```sh
+#!/bin/sh
+set -xe
+exec 2>&1
+exec chpst -uwww-data redis-server
 ```
