@@ -4,7 +4,7 @@ This webapp consist of a frontend developped using react and a backend made with
 Has only one port was open on our server, we set the following config:
 - / -> Front-end react
 - /graphql -> Redirect on our graphql api based on django
-- /ws -> Websockets redirect to a daphne server
+- /ws -> Websockets redirect to a daphne front-server and managed by redis-server
 
 # NGINX
 Here is the nginx config we have used:
