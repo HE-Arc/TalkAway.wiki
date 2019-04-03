@@ -93,3 +93,14 @@ set -xe
 exec 2>&1
 exec chpst -uwww-data redis-server
 ```
+
+## Service creation
+Creating a service is pretty simple, you juste need to create a folder with the name of our service inside `/etc/service/` and the create a file named `run`. Warning, you need to make this file *executable*!
+
+Once these steps done, you can use the following commands to manage your service:
+```sh
+sudo sv start service_name
+sudo sv restart service_name
+sudo sv reload service_name
+sudo sv stop service_name
+```
