@@ -41,6 +41,10 @@ server {
 
     index index.html index.htm;
 
+    location /{
+        try_files $uri /index.html;
+    }
+
     # WebSocket
     location ~ ^/ws {
 	proxy_buffers 8 32k;
